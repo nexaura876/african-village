@@ -1,0 +1,13 @@
+{
+  "name": "African Village Salon",
+  "short_name": "Mein Salon",
+  "start_url": "admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#f3f7f4",
+  "icons": [
+    { "src": "images/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

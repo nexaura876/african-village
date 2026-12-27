@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data: https://*.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#f3f7f4">
+<title>African Village Flensburg | Braids, Twists & Cornrows</title>
+<meta name="description" content="Afro-Friseur in Flensburg: Braids, Twists, Cornrows, Dreadlocks und Extensions. Preis und Dauer ansehen und Termin online anfragen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="African Village Flensburg">
+<meta property="og:description" content="Braids, Twists und Cornrows. Preis ansehen und Termin online anfragen.">
+<meta property="og:image" content="https://nexaura876.github.io/african-village/images/share.png">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/demo.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Zum Inhalt</a>
+<p class="preview" id="preview" hidden></p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main"><img src="images/icon.svg" alt="" width="32" height="32"><span data-s="name">African Village</span></a>
+  <nav><a href="#book" data-t="book">Termin buchen</a><a href="#photos" id="navPhotos" data-t="photos" hidden>Fotos</a><a href="#visit" data-t="contact">Kontakt</a></nav>
+  <select class="lang" id="lang" data-label="language" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="da">DA</option></select>
+  <button class="icon-btn" id="theme" type="button" data-label="night" aria-label="Dunkles Design"><svg class="i moon" aria-hidden="true"><use href="images/icons.svg#moon"/></svg><svg class="i sun" aria-hidden="true"><use href="images/icons.svg#sun"/></svg></button>
+</div></header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div>
+      <h1 data-t="h1">Braids, Twists und Cornrows in Flensburg</h1>
+      <p class="lead" data-t="lead">Style aussuchen, Preis und Dauer sofort sehen und den Termin online anfragen.</p>
+      <div class="acts">
+        <a class="btn" href="#book" data-t="book">Termin buchen</a>
+        <a class="btn quiet" data-link="phone" href="tel:+4915210425855"><svg class="i" aria-hidden="true"><use href="images/icons.svg#phone"/></svg><span data-t="call">Anrufen</span></a>
+      </div>
+      <p class="notice" data-s="notice" data-if="notice" hidden></p>
+    </div>
+    <div class="hero-photo"><picture><source id="heroSmall" media="(max-width: 899px)"><img id="hero" alt="" width="1120" height="1400" fetchpriority="high" hidden></picture></div>
+  </section>
+
+  <section class="book" id="book"><div class="wrap">
+    <h2 data-t="book">Termin buchen</h2>
+    <p data-t="book_p">Der Preis ist ein Richtwert. Haarlänge und Haardichte können ihn ändern.</p>
+    <noscript><p class="error">Bitte JavaScript einschalten oder anrufen: +49 1521 0425855</p></noscript>
+    <form id="form" class="book-grid" novalidate>
+      <div class="choose">
+        <fieldset><legend data-t="style">Welcher Style?</legend><div class="styles pictures" id="styles"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><p class="samples" id="samples" data-t="samples" hidden>Beispielfotos, nicht aus unserem Salon.</p></fieldset>
+        <fieldset id="lengthBox" hidden><legend data-t="length">Welche Länge?</legend><div class="chips" id="lengths"></div></fieldset>
+        <fieldset id="dayBox" hidden><legend data-t="day">Welcher Tag?</legend>
+          <div class="month"><button class="icon-btn" type="button" id="prev" data-label="prev"><svg class="i" aria-hidden="true"><use href="images/icons.svg#caret-left"/></svg></button><span id="month" aria-live="polite"></span><button class="icon-btn" type="button" id="next" data-label="next"><svg class="i" aria-hidden="true"><use href="images/icons.svg#caret-right"/></svg></button></div>
+          <div class="cal" id="cal"></div></fieldset>
+        <fieldset id="timeBox" hidden><legend data-t="time">Welche Uhrzeit?</legend><p class="when" id="dayName"></p><div class="times" id="times"></div></fieldset>
+        <div id="paused" hidden><p class="notice" id="pausedText"></p></div>
+      </div>
+      <div class="bar" id="bar" hidden><div><strong id="barPrice"></strong><span id="barStyle"></span></div><button class="btn" type="button" id="barGo" data-t="go_on">Weiter</button></div>
+      <div class="finish" id="finish" hidden>
+        <div class="sum"><h3 data-t="your">Dein Termin</h3><p id="sumStyle"></p><p id="sumWhen" aria-live="polite"></p><strong id="sumPrice"></strong></div>
+        <h3 data-t="details">Deine Daten</h3>
+        <div class="who">
+          <label class="field"><span data-t="name">Name</span><input id="name" autocomplete="name" maxlength="80" required></label>
+          <label class="field"><span data-t="phone">Telefonnummer</span><input id="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        </div>
+        <label class="field"><span data-t="note">Nachricht (freiwillig)</span><textarea id="note" rows="2" maxlength="500"></textarea><small data-t="note_hint">Zum Beispiel deine Wunschfarbe.</small></label>
+        <label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="consent" required><span><span data-t="consent">Ich habe die Datenschutzerklärung gelesen.</span> <a href="datenschutz.html" target="_blank" data-t="read">Lesen</a></span></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" id="send"></button>
+      </div>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h3 id="doneTitle"></h3><strong id="doneWhen"></strong><p id="doneText"></p>
+      <a class="btn" id="doneWhatsapp" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="images/icons.svg#whatsapp-logo"/></svg><span data-t="ok_wa"></span></a>
+      <a class="btn" id="doneCalendar" download="termin.ics" hidden><svg class="i" aria-hidden="true"><use href="images/icons.svg#calendar-check"/></svg><span data-t="to_cal"></span></a>
+      <button class="btn quiet" type="button" id="again" data-t="again"></button>
+    </div>
+  </div></section>
+
+  <section class="wrap photos" id="photos" hidden>
+    <div class="photos-head"><h2 data-t="photos">Fotos</h2><div class="arrows" id="arrows"><button class="icon-btn" type="button" id="photosBack" data-label="back"><svg class="i" aria-hidden="true"><use href="images/icons.svg#caret-left"/></svg></button><button class="icon-btn" type="button" id="photosMore" data-label="more_photos"><svg class="i" aria-hidden="true"><use href="images/icons.svg#caret-right"/></svg></button></div></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="wrap shop"><h2 data-t="shop_h">Haarprodukte und Extensions direkt im Laden</h2><p id="about">Kunsthaar, Pflege und Zubehör für Afrohaar und Locken. Komm vorbei, wir beraten dich.</p></section>
+
+  <section class="wrap visit" id="visit">
+    <h2 data-t="visit_h">So findest du uns</h2>
+    <figure class="map" id="map">
+      <a class="view" data-link="maps_url" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wJfXRauGVb8HByVp6" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 1280 540"><use href="images/map.svg#map"/>
+        <text transform="translate(595 250) rotate(66)">Doktor-Todsen-Straße</text>
+        <text transform="translate(646 352) rotate(-37)">Friedrich-Ebert-Straße</text>
+        <text transform="translate(544 86) rotate(69)">Holm</text>
+        <text transform="translate(693 189) rotate(-8)">Angelburger Straße</text>
+        <text transform="translate(519 247) rotate(81)">Rote Straße</text>
+        <text transform="translate(757 196) rotate(87)">Süderhofenden</text>
+        <text transform="translate(937 256) rotate(-29)">Heinrichstraße</text>
+        <text transform="translate(336 281) rotate(-18)">Friesische Straße</text>
+        <text transform="translate(145 410) rotate(62)">Schützenkuhle</text>
+        <text class="place" x="558" y="163">Südermarkt</text>
+        <text class="place" x="401" y="342">Rathaus</text>
+        <text class="place" x="1009" y="128">Hafermarkt</text>
+        <text class="place" x="670" y="92">Flensburg Galerie</text>
+        <text class="place" x="490" y="96">St. Nikolai</text>
+        <text class="place" x="700" y="400">Deutsches Haus</text></svg><img class="pin" src="images/icon.svg" alt="" width="44" height="44"></a>
+      <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
+    </figure>
+    <div class="cols"><div>
+      <address><span data-s="street">Doktor-Todsen-Straße 7</span><br><span data-s="city">24937 Flensburg</span></address>
+      <div class="links">
+        <a data-link="phone" href="tel:+4915210425855"><svg class="i" aria-hidden="true"><use href="images/icons.svg#phone"/></svg><span data-s="phone">+49 1521 0425855</span></a>
+        <a data-link="whatsapp" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="images/icons.svg#whatsapp-logo"/></svg>WhatsApp</a>
+        <a data-link="email" href="mailto:Villageafrican@yahoo.com"><svg class="i" aria-hidden="true"><use href="images/icons.svg#envelope-simple"/></svg><span data-s="email">Villageafrican@yahoo.com</span></a>
+        <a data-link="facebook" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="images/icons.svg#arrow-square-out"/></svg>Facebook</a>
+        <a data-link="instagram" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="images/icons.svg#arrow-square-out"/></svg>Instagram</a>
+      </div>
+      <a class="btn quiet" data-link="maps_url" target="_blank" rel="noopener" href="https://maps.app.goo.gl/wJfXRauGVb8HByVp6"><svg class="i" aria-hidden="true"><use href="images/icons.svg#map-pin"/></svg><span data-t="route">Route anzeigen</span></a>
+    </div>
+    <div><p class="status" id="status"></p><table class="hours"><tbody id="hours"></tbody></table><p class="off" id="off"></p></div></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span data-s="name">African Village</span><a href="impressum.html" data-t="imprint">Impressum</a><a href="datenschutz.html" data-t="privacy">Datenschutz</a><a href="admin.html" data-t="salon">Salon-Login</a></div></footer>
+</body>
+</html>
