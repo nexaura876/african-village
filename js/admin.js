@@ -370,6 +370,8 @@
     const cfg = site.settings, today = api.now().day, off = api.ranges(site.closed.filter(d => d >= today)), short = { day: "numeric", month: "long" }, long = { ...short, year: "numeric" };
     const missing = [0, 1].flatMap(n => holidays(+today.slice(0, 4) + n)).filter(d => d >= today && d <= api.addDays(today, 365) && !site.closed.includes(d)).sort();
     const span = ([a, b]) => (a === b ? date(a, { weekday: "short", ...long }) : `${date(a, a.slice(0, 4) === b.slice(0, 4) ? short : long)} ${t("h_to")} ${date(b, long)}`);
+    // Taking a vacation out again leaves the public holidays inside it closed. They get their own line and can be taken out too.
+    const without = r => { const days = daysIn(...r), red = r.flatMap(d => holidays(+d.slice(0, 4))), own = days.filter(d => !red.includes(d)); return own.length ? own : days; };
     const rule = (key, options) => field(t("r_" + key), select(options.some(([v]) => v === cfg[key]) ? options : [[cfg[key], String(cfg[key])], ...options], cfg[key], { onchange: e => act(() => api.saveSettings({ [key]: +e.target.value })) }));
     return [
       back(), h("h1", {}, t("tab_hours")),
@@ -378,7 +380,7 @@
         return line(weekday(d), "", list.length ? list : t("closed"), () => editDay(d), !list.length);
       }))),
       h("section", {}, head(h("h2", {}, t("off_h")), button(t("off_add"), editOff, { ic: "plus", kind: "small" })), h("p", { class: "muted" }, t("off_p")),
-        off.length ? rows(off.map(r => h("div", { class: "row tight" }, h("b", {}, span(r)), h("span"), tool("trash", `${t("remove")}: ${span(r)}`, () => act(() => api.removeClosed(daysIn(...r)), t("removed")))))) : h("p", { class: "empty" }, t("off_none")),
+        off.length ? rows(off.map(r => h("div", { class: "row tight" }, h("b", {}, span(r)), h("span"), tool("trash", `${t("remove")}: ${span(r)}`, () => act(() => api.removeClosed(without(r)), t("removed")))))) : h("p", { class: "empty" }, t("off_none")),
         missing.length > 0 && button(t("off_holidays"), () => addOff(missing), { kind: "quiet", ic: "calendar-x" })),
       h("section", {}, h("h2", {}, t("rules_h")), h("div", { class: "card" },
         toggle(t("r_on"), "", cfg.booking_on, on => act(() => api.saveSettings({ booking_on: on }))),

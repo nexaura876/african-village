@@ -15,4 +15,10 @@
   };
   night.addEventListener("change", apply); // follows the phone until somebody taps the button
   apply();
+
+  // Visitors who read English or Danish should not see the German text first: the page waits a moment until ui.js has put their texts in.
+  if ("translated" in document.currentScript.dataset) {
+    let lang = null; try { lang = localStorage.getItem("av_lang"); } catch {}
+    root.classList.toggle("wait", ["en", "da"].includes(lang || (navigator.language || "").slice(0, 2)));
+  }
 })();

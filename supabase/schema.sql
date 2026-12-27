@@ -207,6 +207,7 @@ begin
                     and p_start >= h.open_min and p_start + dur <= h.close_min and (p_start - h.open_min) % 30 = 0)
   then raise exception 'unavailable'; end if;
 
+  perform pg_advisory_xact_lock(7200);  -- website requests one after the other, so the two limits always count right
   if (select count(*) from public.bookings b where not b.by_salon and b.status in ('pending', 'confirmed') and b.day >= now_local::date
       and public.person(b.phone, '') = public.person(p_phone, '')) >= 3
      or (select count(*) from public.bookings b where not b.by_salon and b.created_at > now() - interval '1 hour') >= 40
@@ -252,10 +253,10 @@ language plpgsql security definer set search_path = '' as $$
 declare b public.bookings;
 begin
   perform public.require_admin();
+  perform public.lock_day((select day from public.bookings where id = p_id));
   select * into b from public.bookings where id = p_id;
   if not found then raise exception 'changed'; end if;
   if p_status in ('done', 'missed') and (b.day > public.today() or b.places <> 1) then raise exception 'invalid'; end if;
-  perform public.lock_day(b.day);
   if b.status in ('missed', 'cancelled') and p_status not in ('missed', 'cancelled') and not public.has_room(b.day, b.start_min, b.end_min, b.places) then
     raise exception 'overlap'; end if;
   update public.bookings set status = p_status, price_cents = coalesce(p_cents, price_cents) where id = p_id;

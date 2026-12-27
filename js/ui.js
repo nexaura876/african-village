@@ -36,7 +36,7 @@ window.ui = (() => {
   };
   // Translates the fixed texts of a page: data-t="key", or data-label="key" for buttons that only show an icon.
   const texts = () => {
-    document.documentElement.lang = window.i18n.lang;
+    document.documentElement.lang = window.i18n.lang; document.documentElement.classList.remove("wait");
     document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll("[data-label]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.label)); e.title = t(e.dataset.label); });
   };
