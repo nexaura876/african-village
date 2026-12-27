@@ -1,0 +1,12 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Settings for the Supabase project. "supabase config push" changes only what is written here.
+  "project_id": "african-village",
+  "auth": {
+    "enable_signup": false, // only the salon has a login, and it is made by hand
+    "minimum_password_length": 10
+  },
+  "functions": {
+    "notify": { "verify_jwt": false } // the database wakes it up, without a login
+  }
+}

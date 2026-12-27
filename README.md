@@ -35,6 +35,8 @@
 
 ## ربط قاعدة البيانات (Supabase)
 
+هاي مرة وحدة، للمبرمج:
+
 1. مشروع جديد، المنطقة **Frankfurt**.
 2. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
 3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`، مع إطفاء Verify JWT. بعدها افتح رابطها مرة وحدة، وهي تجهز مفاتيحها لحالها.
@@ -43,7 +45,7 @@
    ```sql
    insert into public.admins select id from auth.users where email = 'EMAIL';
    ```
-6. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**.
+6. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
 7. انسخ Project URL والمفتاح العام (publishable) إلى [`js/config.js`](js/config.js). **المفتاح السري ما ينحط بأي ملف هون أبدا**، لأن الملفات ظاهرة للكل.
 8. أضف هذا السطر بـ `index.html` و `admin.html` قبل أول `<script>`، بعنوان المشروع:
    ```html
@@ -72,6 +74,7 @@
 | `js/demo.js` | المعاينة بدون قاعدة بيانات، بنفس القواعد |
 | `js/i18n.js`, `js/ui.js`, `js/theme.js` | اللغات، أدوات مشتركة، ليلي وصباحي |
 | `supabase/schema.sql` | كل الجداول والقواعد والصلاحيات |
+| `supabase/config.jsonc` | إعدادات المشروع: تسجيل مغلق، باسوورد 10 أحرف على الأقل |
 | `supabase/functions/notify`, `sw.js` | رسالة على تلفون الصالون عند كل طلب جديد |
 | `impressum.html`, `datenschutz.html` | الصفحات القانونية |
 

@@ -205,12 +205,15 @@
   function customersPage() {
     const title = h("h1", {}, t("tab_customers")); if (!people) return [title, h("p", { class: "muted" }, t("loading"))];
     const all = persons(), list = rows([]), find = input(search, { type: "search", autocomplete: "off", oninput: () => { search = find.value; show(); } });
+    let full = false; const rest = button("", () => { full = true; show(); }, { kind: "quiet" });
     const show = () => {
       const text = search.trim().toLowerCase(), digits = text.replace(/\D/g, "").replace(/^0+/, ""), hits = all.filter(p => p.name.toLowerCase().includes(text) || (digits.length > 2 && p.key.includes(digits)));
-      list.replaceChildren(...(hits.length ? hits.map(p => line(p.name, visits(p), "", () => customer(p))) : [h("p", { class: "empty" }, t("c_nobody"))]));
+      const some = full ? hits : hits.slice(0, 50); // hundreds of lines at once would make an old phone slow
+      rest.hidden = some.length === hits.length; rest.lastChild.textContent = t("c_all", { n: hits.length });
+      list.replaceChildren(...(hits.length ? some.map(p => line(p.name, visits(p), "", () => customer(p))) : [h("p", { class: "empty" }, t("c_nobody"))]));
     };
     if (all.length) show();
-    return [title, all.length ? [field(t("c_search"), find), list] : h("p", { class: "empty" }, t("c_none"))];
+    return [title, all.length ? [field(t("c_search"), find), list, rest] : h("p", { class: "empty" }, t("c_none"))];
   }
   function customer(p) {
     const paid = total(p.list.filter(b => b.status === "done")), missed = p.list.filter(b => b.status === "missed").length;
