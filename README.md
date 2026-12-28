@@ -6,8 +6,8 @@
 - الموقع للزبائن: https://nexaura876.github.io/african-village/
 - لوحة الصالون: https://nexaura876.github.io/african-village/admin.html
 
-> **الوضع الحالي: معاينة.** الموقع واللوحة شغالين للتجربة ببيانات خيالية.
-> الطلبات توصل للصالون فعليا بعد خطوة "ربط قاعدة البيانات" تحت.
+> **الوضع الحالي:** مربوط بقاعدة بيانات حقيقية. كل طلب ينحفظ ويوصل للوحة الصالون.
+> الأسعار والأوقات الموجودة أمثلة، لهيك شريط المعاينة يبقى فوق لحد ما الصالون يحط أرقامه ويفتح الموقع (تحت: "قبل فتح الموقع للناس").
 
 ## ربط الدومين
 
@@ -33,24 +33,29 @@
 
 ما في شي يتغير بالملفات. نفس الموقع ونفس اللوحة يفتحوا على الدومين الجديد.
 
-## ربط قاعدة البيانات (Supabase)
+## دخول الصالون
 
-هاي مرة وحدة، للمبرمج:
+الحسابات تنعمل باليد، وما حدا يقدر يسجل من برا. كله بـ [مشروع Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk)، بحساب NEXAURA:
 
-1. مشروع جديد، المنطقة **Frankfurt**.
-2. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
-3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
-4. Authentication، بعدها Users، بعدها Add user: إيميل وباسوورد الصالون.
-5. SQL Editor، مع إيميل الصالون:
+1. Authentication، بعدها Users، بعدها Add user، بعدها **Create new user**: إيميل وباسوورد (10 أحرف أو أكثر)، مع علامة على **Auto Confirm User**.
+2. SQL Editor، بإيميل الصالون:
    ```sql
    insert into public.admins select id from auth.users where email = 'EMAIL';
    ```
-6. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
-7. انسخ Project URL والمفتاح العام (publishable) إلى [`js/config.js`](js/config.js). **المفتاح السري ما ينحط بأي ملف هون أبدا**، لأن الملفات ظاهرة للكل.
-8. أضف هذا السطر بـ `index.html` و `admin.html` قبل أول `<script>`، بعنوان المشروع:
-   ```html
-   <link rel="preconnect" href="https://PROJECT.supabase.co" crossorigin>
-   ```
+
+الباسوورد يتغير من اللوحة نفسها. إذا انتسى: احذف المستخدم وأعد الخطوتين. المواعيد والزبائن والحسابات ما تتأثر.
+
+## قاعدة بيانات جديدة
+
+بس إذا احتجت مشروع ثاني. الحالي جاهز وما يحتاج شي.
+
+1. مشروع جديد بـ Supabase، المنطقة **Frankfurt**.
+2. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
+3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
+4. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**، وبـ Email خلي أقل طول للباسوورد 10. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
+5. دخول الصالون، مثل فوق.
+6. انسخ Project URL والمفتاح العام (publishable) إلى [`js/config.js`](js/config.js). **المفتاح السري ما ينحط بأي ملف هون أبدا**، لأن الملفات ظاهرة للكل.
+7. غيّر العنوان بسطر `preconnect` بـ `index.html` و `admin.html`.
 
 ## قبل فتح الموقع للناس
 
