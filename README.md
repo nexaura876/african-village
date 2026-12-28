@@ -39,7 +39,7 @@
 
 1. مشروع جديد، المنطقة **Frankfurt**.
 2. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
-3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`، مع إطفاء Verify JWT. بعدها افتح رابطها مرة وحدة، وهي تجهز مفاتيحها لحالها.
+3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
 4. Authentication، بعدها Users، بعدها Add user: إيميل وباسوورد الصالون.
 5. SQL Editor، مع إيميل الصالون:
    ```sql

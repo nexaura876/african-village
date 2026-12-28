@@ -5,8 +5,5 @@
   "auth": {
     "enable_signup": false, // only the salon has a login, and it is made by hand
     "minimum_password_length": 10
-  },
-  "functions": {
-    "notify": { "verify_jwt": false } // the database wakes it up, without a login
   }
 }

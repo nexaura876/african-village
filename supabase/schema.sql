@@ -111,7 +111,7 @@ create table public.customer_notes (key text primary key, note text not null che
 create table public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
 
 -- Messages to the salon's phones. The function in supabase/functions/notify fills the first table on its first run.
-create table public.push_sender (id int primary key default 1 check (id = 1), url text not null, public_key text not null, private_key jsonb not null);
+create table public.push_sender (id int primary key default 1 check (id = 1), url text not null, api_key text not null, public_key text not null, private_key jsonb not null);  -- api_key: the PUBLIC key of the project, every call needs it
 create table public.push_targets (
   endpoint text primary key check (endpoint ~ '^https://' and length(endpoint) <= 1000),
   p256dh text not null check (length(p256dh) <= 200),
@@ -364,9 +364,9 @@ begin
 end $$;
 
 -- The next three are only for the function "notify".
-create function public.push_setup(p_url text, p_public text, p_private jsonb) returns void
+create function public.push_setup(p_url text, p_key text, p_public text, p_private jsonb) returns void
 language sql security definer set search_path = '' as
-$$ insert into public.push_sender (url, public_key, private_key) values (p_url, p_public, p_private) on conflict do nothing $$;
+$$ insert into public.push_sender (url, api_key, public_key, private_key) values (p_url, p_key, p_public, p_private) on conflict do nothing $$;
 
 create function public.push_drop(p_endpoint text) returns void
 language sql security definer set search_path = '' as
@@ -389,7 +389,7 @@ end $$;
 create function public.announce() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  perform net.http_post(url := s.url, timeout_milliseconds := 10000) from public.push_sender s;
+  perform net.http_post(url := s.url, headers := jsonb_build_object('Content-Type', 'application/json', 'apikey', s.api_key), timeout_milliseconds := 10000) from public.push_sender s;
   return null;
 exception when others then return null; end $$;
 create trigger announce after insert on public.bookings for each row when (not new.by_salon) execute function public.announce();
@@ -419,7 +419,7 @@ grant execute on function public.site(), public.book(uuid, uuid, date, int, text
 grant execute on function public.admin_book(uuid, date, int, int, text, int, text, text, text, boolean, boolean), public.set_status(uuid, text, int), public.finish(uuid[]),
   public.history(), public.save_note(text, text), public.forget(text), public.accounts(date, date), public.save_hours(jsonb), public.sort_services(uuid[]), public.set_cover(uuid), public.push_on(text, text, text, text), public.push_off(text) to authenticated;
 grant usage on schema public to service_role;
-grant execute on function public.push_setup(text, text, jsonb), public.push_drop(text), public.push_take() to service_role;
+grant execute on function public.push_setup(text, text, text, jsonb), public.push_drop(text), public.push_take() to service_role;
 
 -- Photos: everyone can look, only the salon can add or delete.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
