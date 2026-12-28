@@ -9,12 +9,12 @@
 > **الوضع الحالي:** مربوط بقاعدة بيانات حقيقية. كل طلب ينحفظ ويوصل للوحة الصالون.
 > الأسعار والأوقات الموجودة أمثلة، لهيك شريط المعاينة يبقى فوق لحد ما الصالون يحط أرقامه ويفتح الموقع (تحت: "قبل فتح الموقع للناس").
 
-## ربط الدومين
+## Connect the domain
 
-الترتيب مهم: أول شي GitHub، بعدها شركة الدومين.
+These steps are in English, for the person who buys the domain. The order matters: first GitHub, then the domain company.
 
-1. **بـ GitHub** (لازم دخول على هذا المستودع): Settings، بعدها Pages، بعدها Custom domain. اكتب الدومين واضغط Save.
-2. **عند شركة الدومين**، بصفحة DNS، امسح أي سجل A أو AAAA أو CNAME قديم لنفس الاسم، وأضف هدول:
+1. **On GitHub** (needs the login of the NEXAURA account): open [Settings, Pages](https://github.com/nexaura876/african-village/settings/pages). Type the domain under **Custom domain** and click **Save**.
+2. **At the domain company**, on the DNS page: delete the old A, AAAA and CNAME records for `@` and `www`, and any record with a star (`*`). Leave MX records as they are, they belong to e-mail. Then add these:
 
    | Type | Name | Value |
    |---|---|---|
@@ -28,10 +28,10 @@
    | AAAA | @ | 2606:50c0:8003::153 |
    | CNAME | www | nexaura876.github.io |
 
-3. استنى. ممكن ياخد لحد 24 ساعة.
-4. ارجع لنفس الصفحة بـ GitHub وفعّل **Enforce HTTPS**.
+3. Wait. It can take up to 24 hours.
+4. Go back to the same page on GitHub and tick **Enforce HTTPS**.
 
-ما في شي يتغير بالملفات. نفس الموقع ونفس اللوحة يفتحوا على الدومين الجديد.
+No file has to be changed. The website and the panel (`/admin.html`) open on the new domain, the old address forwards to it, and the salon logs in once more on the new address.
 
 ## دخول الصالون
 
@@ -81,6 +81,8 @@ Authentication، بعدها Users، بعدها Add user، بعدها **Create ne
 - إذا نامت: افتح المشروع واضغط **Resume project**. كل شي يرجع مثل ما كان، لحد سنة من التوقف.
 - زيارات كل يوم تخليها صاحية. الخطة المدفوعة Pro ما تنام أبدا.
 
+وحتى ما تنام بالأسابيع الهادية، في فحص تلقائي: [Website check](https://github.com/nexaura876/african-village/actions/workflows/check.yml). يفتح الموقع واللوحة ويسأل القاعدة 4 مرات باليوم، وإذا شي ما رد يبعث GitHub إيميل لحساب NEXAURA. إذا ما تغير شي بهذا المستودع لمدة 60 يوم، GitHub يوقف الفحص لحاله. ترجعه من نفس الصفحة بزر **Enable workflow**.
+
 ## للمبرمج
 
 ملفات ثابتة بدون بناء وبدون مكتبات خارجية. للتجربة على الكمبيوتر: `python -m http.server 4173` من هذا المجلد.
@@ -96,6 +98,7 @@ Authentication، بعدها Users، بعدها Add user، بعدها **Create ne
 | `supabase/config.jsonc` | إعدادات المشروع: تسجيل مغلق، باسوورد 10 أحرف على الأقل |
 | `supabase/functions/notify`, `sw.js` | رسالة على تلفون الصالون عند كل طلب جديد |
 | `impressum.html`, `datenschutz.html` | الصفحات القانونية |
+| `.github/workflows/check.yml` | فحص الموقع والقاعدة 4 مرات باليوم |
 
 قواعد مهمة:
 
