@@ -6,7 +6,7 @@ Customers choose a style, see the price and request an appointment. The salon se
 
 **Everything is built, connected and online.** What is still open is in the next list, with the person who does it. Nobody has to write code.
 
-| | |
+| What | Where |
 |---|---|
 | Website for customers | https://nexaura876.github.io/african-village/ |
 | Salon panel | https://nexaura876.github.io/african-village/admin.html |
@@ -17,7 +17,7 @@ Customers choose a style, see the price and request an appointment. The salon se
 | Who | What |
 |---|---|
 | The person who buys the domain | [Connect the domain](#connect-the-domain) |
-| NEXAURA | [Give the salon its login](#give-the-salon-its-login) |
+| NEXAURA | [Give the salon its login](#give-the-salon-its-login) and [sign the data contract](#sign-the-data-contract) |
 | The salon | [Enter the real prices and open the website](#enter-the-real-prices-and-open-the-website) |
 
 ## Connect the domain
@@ -34,7 +34,7 @@ Register it in the name of the shop owner.
 
 ### 2. Add it on GitHub
 
-This step needs the login of the NEXAURA account. If you do not have it, send the domain name to NEXAURA and wait for their OK.
+This step needs the login of the NEXAURA account. Without it GitHub shows an error page (404). If you do not have the login, send the domain name to NEXAURA and wait for their OK.
 
 1. Log in and open [Settings, Pages](https://github.com/nexaura876/african-village/settings/pages).
 2. Type the domain under **Custom domain**, without `www`.
@@ -98,6 +98,12 @@ If something changes later, open [Users in Supabase](https://supabase.com/dashbo
 
   With more than one login, a forgotten password also needs this line.
 
+### Sign the data contract
+
+The customers' data is stored in the NEXAURA account. European law (GDPR, article 28) therefore asks for a contract between the salon and NEXAURA, in German *AVV*. NEXAURA has a draft ready. Let an expert check it, then both sign it.
+
+The contract with Supabase is already [part of their terms](https://supabase.com/legal/dpa).
+
 ## Enter the real prices and open the website
 
 For the salon. The same list is on the first page of the panel. It is best to connect the domain first, because the login, the messages and the icon on the phone belong to one address.
@@ -113,7 +119,7 @@ Outside the panel:
 
 - Put the new address into the profiles on Google Maps and Facebook.
 - Let an expert look at the two legal pages, [Impressum](https://nexaura876.github.io/african-village/impressum.html) and [Datenschutz](https://nexaura876.github.io/african-village/datenschutz.html).
-- The salon and NEXAURA sign a contract about the customers' data (AVV), because the data is stored in the NEXAURA account. The contract with Supabase is [part of their terms](https://supabase.com/legal/dpa).
+- Sign the [data contract](#sign-the-data-contract) with NEXAURA.
 
 ## How it works
 
