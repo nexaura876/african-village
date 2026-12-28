@@ -1,20 +1,51 @@
 # African Village, Flensburg
 
-موقع لصالون الشعر مع نظام إدارة كامل مربوط فيه: مواعيد، زبائن، حسابات، أسعار، دوام، عطل وصور.
-الصالون يتحكم بكل شي من لوحة وحدة، بدون مبرمج.
+Website and booking system for the hair salon African Village.
 
-- الموقع للزبائن: https://nexaura876.github.io/african-village/
-- لوحة الصالون: https://nexaura876.github.io/african-village/admin.html
+Customers choose a style, see the price and request an appointment. The salon sees every request in its own panel and controls everything there alone: bookings, customers, money, prices, opening hours, days off and photos.
 
-> **الوضع الحالي:** مربوط بقاعدة بيانات حقيقية. كل طلب ينحفظ ويوصل للوحة الصالون.
-> الأسعار والأوقات الموجودة أمثلة، لهيك شريط المعاينة يبقى فوق لحد ما الصالون يحط أرقامه ويفتح الموقع (تحت: "قبل فتح الموقع للناس").
+**Everything is built, connected and online.** What is still open is in the next list, with the person who does it. Nobody has to write code.
+
+| | |
+|---|---|
+| Website for customers | https://nexaura876.github.io/african-village/ |
+| Salon panel | https://nexaura876.github.io/african-village/admin.html |
+| Guide for the salon | [English](guides/Guide-English.pdf), [German](guides/Anleitung-Deutsch.pdf) |
+
+## What is still open
+
+| Who | What |
+|---|---|
+| The person who buys the domain | [Connect the domain](#connect-the-domain) |
+| NEXAURA | [Give the salon its login](#give-the-salon-its-login) |
+| The salon | [Enter the real prices and open the website](#enter-the-real-prices-and-open-the-website) |
 
 ## Connect the domain
 
-These steps are in English, for the person who buys the domain. The order matters: first GitHub, then the domain company.
+For the person who buys the domain. Please keep the order. The same steps [as a PDF](guides/Domain-English.pdf).
 
-1. **On GitHub** (needs the login of the NEXAURA account): open [Settings, Pages](https://github.com/nexaura876/african-village/settings/pages). Type the domain under **Custom domain** and click **Save**.
-2. **At the domain company**, on the DNS page: delete the old A, AAAA and CNAME records for `@` and `www`, and any record with a star (`*`). Leave MX records as they are, they belong to e-mail. Then add these:
+### 1. Buy the domain
+
+Any domain company is fine. Take only the domain, no web hosting and no website builder.
+
+These names were still free on 28 December 2026: `africanvillage-flensburg.de` and `african-village-flensburg.de`.
+
+Register it in the name of the shop owner.
+
+### 2. Add it on GitHub
+
+This step needs the login of the NEXAURA account. If you do not have it, send the domain name to NEXAURA and wait for their OK.
+
+1. Log in and open [Settings, Pages](https://github.com/nexaura876/african-village/settings/pages).
+2. Type the domain under **Custom domain**, without `www`.
+3. Click **Save**.
+
+### 3. Add the records at the domain company
+
+Open the DNS page of the domain.
+
+1. Delete the old **A**, **AAAA** and **CNAME** records for `@` and `www`, and any record with a star (`*`). Leave MX and TXT records as they are, they belong to e-mail.
+2. Add these nine records:
 
    | Type | Name | Value |
    |---|---|---|
@@ -28,82 +59,119 @@ These steps are in English, for the person who buys the domain. The order matter
    | AAAA | @ | 2606:50c0:8003::153 |
    | CNAME | www | nexaura876.github.io |
 
-3. Wait. It can take up to 24 hours.
-4. Go back to the same page on GitHub and tick **Enforce HTTPS**.
+`@` means the domain itself. Some companies want an empty field instead.
 
-No file has to be changed. The website and the panel (`/admin.html`) open on the new domain, the old address forwards to it, and the salon logs in once more on the new address.
+### 4. Wait, then turn on the lock
 
-## دخول الصالون
+It can take up to 24 hours. Then open the GitHub page from step 2 again and tick **Enforce HTTPS**.
 
-الدخول ينعمل باليد، وما حدا يقدر يسجل من برا. بـ [مشروع Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk/auth/users)، بحساب NEXAURA:
+### How to check that it works
 
-Authentication، بعدها Users، بعدها Add user، بعدها **Create new user**: إيميل وباسوورد (10 أحرف أو أكثر)، مع علامة على **Auto Confirm User**. أول مستخدم ينعمل يصير لحاله صاحب اللوحة.
+- Open the domain: the website appears.
+- Open the domain with `/admin.html` at the end: the salon panel appears.
 
-- **تغيير الباسوورد:** من اللوحة نفسها.
-- **انتسى الباسوورد:** احذف المستخدم واعمله من جديد. المواعيد والزبائن والحسابات ما تتأثر.
-- **شخص ثاني:** اعمل له مستخدم بنفس الطريقة، وبعدها بـ SQL Editor:
+That is all. No file has to be changed, and the old address forwards to the new one.
+
+If the salon already used its panel at the old address: log in once more at the new one, and switch on **Message on this phone** there again (under **Website**).
+
+| If you see this | Do this |
+|---|---|
+| A page of the domain company | An old record or a forwarding is still active. Remove it, see step 3. |
+| "There isn't a GitHub Pages site here" | The name is missing on GitHub or spelled differently, see step 2. |
+| A warning about the certificate, or **Enforce HTTPS** cannot be ticked | GitHub is still preparing the certificate. Wait until the 24 hours are over. |
+
+## Give the salon its login
+
+For NEXAURA. The login exists already. It is made by hand, nobody can register from outside.
+
+1. Give the salon the e-mail and the password, best in person.
+2. The salon changes the password in the panel: **Website**, then **Change password**.
+
+If something changes later, open [Users in Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk/auth/users) with the NEXAURA account.
+
+- **Password forgotten:** delete the user, then **Add user**, **Create new user**. Type the e-mail and a new password (10 characters or more) and tick **Auto Confirm User**. Bookings, customers and money stay.
+- **A second person:** create the user the same way. Then run this line in the SQL Editor:
+
   ```sql
   insert into public.admins select id from auth.users where email = 'EMAIL';
   ```
 
-## قاعدة بيانات جديدة
+  With more than one login, a forgotten password also needs this line.
 
-بس إذا احتجت مشروع ثاني. الحالي جاهز وما يحتاج شي.
+## Enter the real prices and open the website
 
-1. مشروع جديد بـ Supabase، المنطقة **Frankfurt**.
-2. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**، وبـ Email خلي أقل طول للباسوورد 10. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
-3. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
-4. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
-5. دخول الصالون، مثل فوق.
-6. انسخ Project URL والمفتاح العام (publishable) إلى [`js/config.js`](js/config.js). **المفتاح السري ما ينحط بأي ملف هون أبدا**، لأن الملفات ظاهرة للكل.
-7. غيّر العنوان بسطر `preconnect` بـ `index.html` و `admin.html`.
+For the salon. The same list is on the first page of the panel. It is best to connect the domain first, because the login, the messages and the icon on the phone belong to one address.
 
-## قبل فتح الموقع للناس
+1. **Check prices.** Name, price, duration and photo of every style. What is there now are examples.
+2. **Check opening hours** and enter the days off.
+3. **Upload your own photos.** Only show people who agreed to it.
+4. **Enter the owner's name.** German law requires it in the legal notice.
+5. **Switch on phone messages.** On an iPhone, first open the panel in Safari and tap Share, Add to Home Screen. Then open it from there.
+6. Tap **Open the website**. The preview note disappears, and Google may show the website.
 
-كله من لوحة الصالون، والقائمة ظاهرة بأول صفحة فيها:
+Outside the panel:
 
-- الأسعار والمدة (الموجود حاليا أمثلة)
-- الدوام والعطل
-- صور من شغل الصالون، بموافقة كل شخص ظاهر فيها
-- اسم صاحبة أو صاحب المحل بالـ Impressum (إجباري بألمانيا)
-- بعدها زر **Website freischalten**: يختفي شريط المعاينة، و Google يقدر يعرض الموقع
+- Put the new address into the profiles on Google Maps and Facebook.
+- Let an expert look at the two legal pages, [Impressum](https://nexaura876.github.io/african-village/impressum.html) and [Datenschutz](https://nexaura876.github.io/african-village/datenschutz.html).
+- The salon and NEXAURA sign a contract about the customers' data (AVV), because the data is stored in the NEXAURA account. The contract with Supabase is [part of their terms](https://supabase.com/legal/dpa).
 
-وخارج اللوحة:
+## How it works
 
-- مختص يراجع صفحتين `impressum.html` و `datenschutz.html`
-- عقد معالجة بيانات (AVV) بين الصالون و NEXAURA، لأن بيانات الزبائن محفوظة بحساب NEXAURA. العقد مع Supabase [جزء من شروطهم](https://supabase.com/legal/dpa)
+1. A customer picks a style, a day and a time on the website and sends the request.
+2. The request is saved in the database. The salon gets a message on the phone.
+3. The salon taps **Confirm** or **Cancel** in the panel. A WhatsApp message is ready, in the customer's language.
+4. After the appointment the salon taps **Done**. The amount then appears under **Money**.
 
-## إذا نامت قاعدة البيانات
+A change in the panel, for example a new price or a day off, is on the website at once.
 
-الخطة المجانية توقف المشروع إذا مر أسبوع تقريبا بدون استعمال. الموقع وقتها يبقى مفتوح ورقم التلفون ظاهر، بس الحجز واللوحة ما يشتغلوا.
+## Good to know
 
-- قبلها بحوالي أسبوع يوصل إيميل تحذير لصاحب حساب NEXAURA. يكفي وقتها تفتح المشروع بـ [Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk).
-- إذا نامت: افتح المشروع واضغط **Resume project**. كل شي يرجع مثل ما كان، لحد سنة من التوقف.
-- زيارات كل يوم تخليها صاحية. الخطة المدفوعة Pro ما تنام أبدا.
+- **Costs.** The website (GitHub) and the database (Supabase) run on free plans. Only the domain costs money.
+- **Money** is an overview. It does not replace a cash register or receipts.
+- **Old data.** Names, phone numbers and notes are deleted by themselves one year after an appointment. Day, style and price stay.
+- **Backup.** The free plan of the database has no automatic backup. The salon can save the **List for the tax adviser** under Money every month. The paid plan (Pro) makes a backup every day.
 
-وحتى ما تنام بالأسابيع الهادية، في فحص تلقائي: [Website check](https://github.com/nexaura876/african-village/actions/workflows/check.yml). يفتح الموقع واللوحة ويسأل القاعدة 4 مرات باليوم، وإذا شي ما رد يبعث GitHub إيميل لحساب NEXAURA. إذا ما تغير شي بهذا المستودع لمدة 60 يوم، GitHub يوقف الفحص لحاله. ترجعه من نفس الصفحة بزر **Enable workflow**.
+### If booking or the panel stops working
 
-## للمبرمج
+The free database falls asleep after about a week with hardly any use. The website and the phone number stay visible, but booking and the panel stop.
 
-ملفات ثابتة بدون بناء وبدون مكتبات خارجية. للتجربة على الكمبيوتر: `python -m http.server 4173` من هذا المجلد.
+- **Wake it up:** open the [project in Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk) with the NEXAURA account and click **Resume project**. Everything is there again. This works for up to one year.
+- **So that it stays awake:** a [Website check](https://github.com/nexaura876/african-village/actions/workflows/check.yml) opens the website, the panel and the database four times a day. If something does not answer, GitHub sends an e-mail to the NEXAURA account.
+- GitHub stops this check after 60 days without a change in this project. Daily visitors keep the database awake too. To start the check again, open the same page and click **Enable workflow**.
 
-| الملف | الشغل |
+## For programmers
+
+Static files, no build step, no libraries. To try it on a computer, run `python -m http.server 4173` in this folder.
+
+| File | What it does |
 |---|---|
-| `index.html`, `js/site.js`, `css/style.css` | الموقع بالألماني والإنجليزي والدنماركي |
-| `admin.html`, `js/admin.js`, `js/admin-texts.js`, `css/admin.css` | لوحة الصالون |
-| `js/api.js` | الاتصال بقاعدة البيانات |
-| `js/demo.js` | المعاينة بدون قاعدة بيانات، بنفس القواعد |
-| `js/i18n.js`, `js/ui.js`, `js/theme.js` | اللغات، أدوات مشتركة، ليلي وصباحي |
-| `supabase/schema.sql` | كل الجداول والقواعد والصلاحيات |
-| `supabase/config.jsonc` | إعدادات المشروع: تسجيل مغلق، باسوورد 10 أحرف على الأقل |
-| `supabase/functions/notify`, `sw.js` | رسالة على تلفون الصالون عند كل طلب جديد |
-| `impressum.html`, `datenschutz.html` | الصفحات القانونية |
-| `.github/workflows/check.yml` | فحص الموقع والقاعدة 4 مرات باليوم |
+| `index.html`, `js/site.js`, `css/style.css` | the website in German, English and Danish |
+| `admin.html`, `js/admin.js`, `js/admin-texts.js`, `css/admin.css` | the salon panel in German and English |
+| `js/api.js` | the connection to the database |
+| `js/demo.js` | a preview without a database, with the same rules |
+| `js/i18n.js`, `js/ui.js`, `js/theme.js` | languages, shared parts, day and night |
+| `supabase/schema.sql` | all tables, rules and rights |
+| `supabase/config.jsonc` | project settings: nobody can sign up, passwords have 10 characters or more |
+| `supabase/functions/notify`, `sw.js`, `manifest.webmanifest` | the message and the icon on the salon's phone |
+| `impressum.html`, `datenschutz.html`, `js/legal.js` | the legal pages |
+| `.github/workflows/check.yml` | the check four times a day |
 
-قواعد مهمة:
+Please keep:
 
-- السعر والمدة والأوقات الفاضية تنحسب بقاعدة البيانات، مو بالمتصفح. ما حدا يقدر يغيرها من برا.
-- الحسابات نظرة عامة، **مو صندوق كاش (Kasse)**. لا تضيف خيار "كاش أو كارت" ولا فواتير: البرنامج اللي يسجل دفع كاش بألمانيا يحتاج جهاز حماية معتمد (TSE).
-- بعد سنة من الموعد ينمسح الاسم والرقم والملاحظات لحالهم، ويبقى اليوم والستايل والسعر.
+- Price, duration and free times are calculated in the database, not in the browser. Nobody can change them from outside.
+- **Money is not a cash register.** Do not add a choice between cash and card, or receipts. In Germany software that records cash payments needs a certified security device (TSE).
+- The secret key of Supabase never goes into a file here. Everybody can read these files.
 
-الصور: Pexels. الخط: Figtree (OFL). الأيقونات: Phosphor (MIT). الخريطة: © OpenStreetMap contributors (ODbL).
+### A new database
+
+Only if a second project is needed. The present one is ready.
+
+1. Create a new project in Supabase, region **Frankfurt**.
+2. Under Authentication, Sign In / Providers, switch off **Allow new users to sign up**. Under Email set the minimum password length to 10. Or run `supabase config push`, the settings are in [`supabase/config.jsonc`](supabase/config.jsonc).
+3. In the SQL Editor run the whole file [`supabase/schema.sql`](supabase/schema.sql) once.
+4. Under Edge Functions deploy [`supabase/functions/notify`](supabase/functions/notify/index.ts) with the name `notify`. Then run it once with **Test**, it makes its own keys.
+5. Create the login: Authentication, Users, **Add user**, **Create new user**, with **Auto Confirm User**. The first user becomes the owner of the panel.
+6. Copy the Project URL and the public (publishable) key into [`js/config.js`](js/config.js).
+7. Change the address in the `preconnect` line of `index.html` and `admin.html`.
+
+Photos: Pexels. Font: Figtree (OFL). Icons: Phosphor (MIT). Map: © OpenStreetMap contributors (ODbL).
