@@ -3,8 +3,8 @@
 // Calling it from outside is harmless: every booking is announced once, and the answer never contains data.
 const BASE = Deno.env.get("SUPABASE_URL")!;
 const projectKey = (kind: "SECRET" | "PUBLISHABLE") => JSON.parse(Deno.env.get(`SUPABASE_${kind}_KEYS`)!).default;
-const KEY = projectKey("SECRET");
-type Sender = { public_key: string; private_key: JsonWebKey };
+const KEY = projectKey("SECRET"), PUBLIC = projectKey("PUBLISHABLE");
+type Sender = { api_key: string; public_key: string; private_key: JsonWebKey };
 type Target = { endpoint: string; p256dh: string; auth: string; lang: string };
 type Booking = { day: string; start_min: number; style: string; status: string };
 
@@ -60,12 +60,11 @@ async function send(b: Booking, to: Target, sender: Sender) {
 
 Deno.serve(async () => {
   const { sender, targets, fresh } = await db("push_take");
-  if (!sender) {
+  if (sender?.api_key !== PUBLIC) { // the first run, or the project got a new public key
     const pair = await crypto.subtle.generateKey(SIGN, true, ["sign"]) as CryptoKeyPair;
-    await db("push_setup", { p_url: `${BASE}/functions/v1/notify`, p_key: projectKey("PUBLISHABLE"), p_public: toText(await crypto.subtle.exportKey("raw", pair.publicKey)), p_private: await crypto.subtle.exportKey("jwk", pair.privateKey) });
-  } else {
-    const jobs = (fresh ?? []).flatMap((b: Booking) => (targets ?? []).map((to: Target) => send(b, to, sender)));
-    for (const r of await Promise.allSettled(jobs)) if (r.status === "rejected") console.error(r.reason);
+    await db("push_setup", { p_url: `${BASE}/functions/v1/notify`, p_key: PUBLIC, p_public: toText(await crypto.subtle.exportKey("raw", pair.publicKey)), p_private: await crypto.subtle.exportKey("jwk", pair.privateKey) });
   }
+  const jobs = (fresh ?? []).flatMap((b: Booking) => (targets ?? []).map((to: Target) => send(b, to, sender)));
+  for (const r of await Promise.allSettled(jobs)) if (r.status === "rejected") console.error(r.reason);
   return new Response("ok");
 });

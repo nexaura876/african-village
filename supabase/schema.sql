@@ -366,7 +366,8 @@ end $$;
 -- The next three are only for the function "notify".
 create function public.push_setup(p_url text, p_key text, p_public text, p_private jsonb) returns void
 language sql security definer set search_path = '' as
-$$ insert into public.push_sender (url, api_key, public_key, private_key) values (p_url, p_key, p_public, p_private) on conflict do nothing $$;
+$$ insert into public.push_sender (url, api_key, public_key, private_key) values (p_url, p_key, p_public, p_private)
+   on conflict (id) do update set url = excluded.url, api_key = excluded.api_key $$;  -- the pair of keys never changes, the phones are tied to it
 
 create function public.push_drop(p_endpoint text) returns void
 language sql security definer set search_path = '' as
