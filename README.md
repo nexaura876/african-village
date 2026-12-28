@@ -142,7 +142,8 @@ A change in the panel, for example a new price or a day off, is on the website a
 The free database falls asleep after about a week with hardly any use. The website and the phone number stay visible, but booking and the panel stop.
 
 - **Wake it up:** open the [project in Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk) with the NEXAURA account and click **Resume project**. Everything is there again. This works for up to one year.
-- **So that it stays awake:** a [Website check](https://github.com/nexaura876/african-village/actions/workflows/check.yml) opens the website, the panel and the database four times a day. If something does not answer, GitHub sends an e-mail to the NEXAURA account.
+- **So that it stays awake:** a [Website check](https://github.com/nexaura876/african-village/actions/workflows/check.yml) is set to open the website, the panel and the database four times a day. GitHub can start it hours late or leave one out. If something does not answer, GitHub sends an e-mail to the NEXAURA account.
+- **To check it yourself:** open the same page with the NEXAURA account, click **Run workflow**, then the green button **Run workflow**. A green tick after about a minute means that everything answers.
 - GitHub stops this check after 60 days without a change in this project. Daily visitors keep the database awake too. To start the check again, open the same page and click **Enable workflow**.
 
 ## For programmers
@@ -160,7 +161,7 @@ Static files, no build step, no libraries. To try it on a computer, run `python 
 | `supabase/config.jsonc` | project settings: nobody can sign up, passwords have 10 characters or more |
 | `supabase/functions/notify`, `sw.js`, `manifest.webmanifest` | the message and the icon on the salon's phone |
 | `impressum.html`, `datenschutz.html`, `js/legal.js` | the legal pages |
-| `.github/workflows/check.yml` | the check four times a day |
+| `.github/workflows/check.yml` | the Website check |
 
 Please keep:
 
