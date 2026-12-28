@@ -35,24 +35,25 @@
 
 ## دخول الصالون
 
-الحسابات تنعمل باليد، وما حدا يقدر يسجل من برا. كله بـ [مشروع Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk)، بحساب NEXAURA:
+الدخول ينعمل باليد، وما حدا يقدر يسجل من برا. بـ [مشروع Supabase](https://supabase.com/dashboard/project/djvrutxdjhbkhjhhcrrk/auth/users)، بحساب NEXAURA:
 
-1. Authentication، بعدها Users، بعدها Add user، بعدها **Create new user**: إيميل وباسوورد (10 أحرف أو أكثر)، مع علامة على **Auto Confirm User**.
-2. SQL Editor، بإيميل الصالون:
-   ```sql
-   insert into public.admins select id from auth.users where email = 'EMAIL';
-   ```
+Authentication، بعدها Users، بعدها Add user، بعدها **Create new user**: إيميل وباسوورد (10 أحرف أو أكثر)، مع علامة على **Auto Confirm User**. أول مستخدم ينعمل يصير لحاله صاحب اللوحة.
 
-الباسوورد يتغير من اللوحة نفسها. إذا انتسى: احذف المستخدم وأعد الخطوتين. المواعيد والزبائن والحسابات ما تتأثر.
+- **تغيير الباسوورد:** من اللوحة نفسها.
+- **انتسى الباسوورد:** احذف المستخدم واعمله من جديد. المواعيد والزبائن والحسابات ما تتأثر.
+- **شخص ثاني:** اعمل له مستخدم بنفس الطريقة، وبعدها بـ SQL Editor:
+  ```sql
+  insert into public.admins select id from auth.users where email = 'EMAIL';
+  ```
 
 ## قاعدة بيانات جديدة
 
 بس إذا احتجت مشروع ثاني. الحالي جاهز وما يحتاج شي.
 
 1. مشروع جديد بـ Supabase، المنطقة **Frankfurt**.
-2. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
-3. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
-4. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**، وبـ Email خلي أقل طول للباسوورد 10. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
+2. Authentication، بعدها Sign In / Providers: أطفئ **Allow new users to sign up**، وبـ Email خلي أقل طول للباسوورد 10. (أو `supabase config push`، الإعدادات جاهزة بملف [`supabase/config.jsonc`](supabase/config.jsonc).)
+3. SQL Editor: شغّل ملف [`supabase/schema.sql`](supabase/schema.sql) كامل، مرة وحدة.
+4. Edge Functions: انشر [`supabase/functions/notify`](supabase/functions/notify/index.ts) باسم `notify`. بعدها جربها مرة وحدة بزر **Test**، وهي تجهز مفاتيحها لحالها.
 5. دخول الصالون، مثل فوق.
 6. انسخ Project URL والمفتاح العام (publishable) إلى [`js/config.js`](js/config.js). **المفتاح السري ما ينحط بأي ملف هون أبدا**، لأن الملفات ظاهرة للكل.
 7. غيّر العنوان بسطر `preconnect` بـ `index.html` و `admin.html`.
