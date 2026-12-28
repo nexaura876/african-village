@@ -100,7 +100,7 @@
     try {
       const status = await api.book({ ...pick, name: who, phone, note: $("note").value.trim(), lang: window.i18n.lang });
       booked = { status, who, day: pick.day, start: pick.start, end: pick.start + quote().minutes, ...chosen() }; pick.start = null;
-      result(); $("done").focus();
+      result(); $("done").focus({ preventScroll: true }); $("done").scrollIntoView({ block: "center" }); // Safari does not scroll to it by itself
     } catch (x) {
       if (["unavailable", "changed", "off"].includes(x.message)) await refresh();
       say(window.i18n.has("e_" + x.message) ? "e_" + x.message : "e_network");
