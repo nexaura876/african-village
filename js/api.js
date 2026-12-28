@@ -37,7 +37,7 @@ window.api = (() => {
   if (!connected) return { ...tools, ...window.demo(tools) };
 
   /* ---- Requests ---- */
-  const KNOWN = ["off", "invalid", "changed", "unavailable", "too_many", "overlap", "denied"];
+  const KNOWN = ["off", "invalid", "changed", "unavailable", "too_many", "overlap", "denied", "same_password"];
   async function send(path, { method = "POST", body, token, headers = {} } = {}) {
     const file = body instanceof Blob, head = { apikey: KEY, ...headers };
     if (token) head.Authorization = "Bearer " + token;
@@ -46,8 +46,9 @@ window.api = (() => {
     try { res = await fetch(BASE + path, { method, headers: head, body: body && !file ? JSON.stringify(body) : body }); } catch { throw new Error("network"); }
     try { data = JSON.parse(await res.text()); } catch {}
     if (res.ok) return data;
-    if (res.status === 401) { if (token) keep(null); throw new Error("login"); }
-    throw new Error(KNOWN.includes(data?.message) ? data.message : data?.code === "42501" ? "denied" : /^2[23]/.test(data?.code) ? "invalid" : "network");
+    const why = data?.error_code ?? data?.message; // the login service and the photo store say "please log in again" in their own way
+    if (res.status === 401 || why === "bad_jwt" || why === "session_not_found" || data?.statusCode === "403") { if (token) keep(null); throw new Error("login"); }
+    throw new Error(KNOWN.includes(why) ? why : data?.code === "42501" ? "denied" : /^2[23]/.test(data?.code) ? "invalid" : "network");
   }
 
   /* ---- Login of the salon ---- */
