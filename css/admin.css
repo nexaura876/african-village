@@ -13,6 +13,8 @@
 .acts { display: flex; flex-wrap: wrap; gap: .6rem; }
 .acts > * { flex: 1 1 8.5rem; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.pair.when { display: flex; flex-wrap: wrap; } /* Android draws a date wider than a time; on a small phone they stand below each other */
+.pair.when > * { flex: 1 1 auto; }
 .card, .row { padding: 1rem 1.1rem; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--panel); }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
 .card.new { border-color: var(--accent); }

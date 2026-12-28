@@ -151,7 +151,7 @@ select { appearance: none; padding-right: 2.4rem; background: var(--panel) var(-
 /* Photos, shop, visit */
 .photos { padding-block: 4rem 0; }
 .photos-head { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; }
-main { overflow-x: clip; }
+#main { overflow-x: clip; } /* only the start page: the row of photos goes to the edge of the screen */
 .gallery { --side: max(1.25rem, 50vw - 600px); display: flex; gap: .75rem; margin: 1.25rem calc(50% - 50vw) 0; padding: 0 var(--side) .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
 .gallery button { flex: none; width: min(74vw, 340px); scroll-snap-align: start; padding: 0; border: 0; border-radius: var(--r); overflow: hidden; background: var(--tint); aspect-ratio: 4 / 5; cursor: zoom-in; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }

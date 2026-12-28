@@ -140,10 +140,12 @@
   function bookingsPage() {
     const today = api.now().day, coming = bookings.filter(b => b.day >= today), is = (...s) => coming.filter(b => s.includes(b.status)), fresh = is("pending"), next = is("confirmed", "done"), gone = is("missed", "cancelled");
     const open = unticked(), priced = open.filter(b => b.price_cents > 0), sum = eur(priced.reduce((n, b) => n + b.price_cents, 0));
+    const start = !site.settings.live && startCard();
     return [
-      !site.settings.live && startCard(),
+      !fresh.length && start,
       head(h("h1", {}, t("tab_bookings")), button(t("add_booking"), () => editBooking(), { ic: "plus", kind: "small" })),
       fresh.length > 0 && h("section", {}, h("h2", {}, t("new_h")), rows(fresh.map(card))),
+      fresh.length > 0 && start, // somebody who waits for an answer comes first
       open.length > 0 && h("section", {}, h("button", { type: "button", class: "row", "aria-expanded": String(ticking), onclick: () => { ticking = !ticking; draw(); } }, h("span", {}, h("b", {}, t("open_h")), h("small", {}, t("open_p"))), h("span", { class: "value" }, String(open.length)), icon("caret-down")),
         ticking && [priced.length > 1 && button(t("finish_all", { n: priced.length, sum }), () => finishAll(priced, sum), { kind: "quiet", ic: "check" }), ...byDay(open.reverse())]),
       next.length > 0 && h("section", {}, h("h2", {}, t("next_h")), byDay(next)),
@@ -186,7 +188,7 @@
         }
         close();
         if (await act(() => {}) && b && !rest && (b.day !== row.day || b.start_min !== row.start)) tell({ ...b, ...row, start_min: row.start }, "moved");
-      }, kind, h("div", { class: "pair" }, field(t("b_day"), day), at), forCustomer, forBreak);
+      }, kind, h("div", { class: "pair when" }, field(t("b_day"), day), at), forCustomer, forBreak);
     });
   }
 
@@ -536,10 +538,14 @@
   }
   setInterval(look, 60000);
   document.addEventListener("visibilitychange", look);
+  navigator.serviceWorker?.addEventListener("message", e => { // from sw.js: a message has arrived on this phone, or was tapped
+    if (e.data === "bookings") { document.querySelectorAll("dialog").forEach(d => d.close()); go("bookings"); }
+    look();
+  });
 
   if (i18n.lang === "da") i18n.lang = "de"; // the panel speaks German and English
   themeButton($("theme")); texts(); $("lang").value = i18n.lang;
-  $("lang").addEventListener("change", e => { i18n.lang = e.target.value; texts(); site ? draw() : login(); });
+  $("lang").addEventListener("change", e => { i18n.lang = e.target.value; texts(); site ? draw() : login(); if (site && push === "on") api.pushOn(site.push, i18n.lang).catch(fail); }); // the messages speak the same language
   if (!api.loggedIn()) login();
   else load().then(draw).catch(e => (e.message === "login" ? login(t("err_again")) : view.replaceChildren(h("p", { class: "error" }, t("err_network")), button(t("retry"), () => location.reload()))));
 })();
